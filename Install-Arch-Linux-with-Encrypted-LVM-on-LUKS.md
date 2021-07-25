@@ -152,6 +152,15 @@ Note that EFI partition is for UEFI systems only. You can verify that you have a
 `timedatectl list-timezones`  
 `timedatectl set-timezone Europe/Paris`
 
+##  Enable Network Time Protocols (NTP)
+Next, enable Network Time Protocols (NTP) and allow the system to update the time via the Internet:
+
+`timedatectl set-ntp true`  
+
+To check the NTP service status, use:
+
+`timedatectl status`
+
 ## Set hostname
 Create a /etc/hostname file and add the hostname entry to this file. Hostname is basically the name of your computer on the network.
 
@@ -238,6 +247,7 @@ It should look similar to the following (don't copy this line in case they chang
 `pacman -S sudo`
 
 ## Allow users in the 'wheel' group to use sudo
+Remember to add vim if you're using that editor.
 `EDITOR=nano visudo`  
 
 Uncomment:  
