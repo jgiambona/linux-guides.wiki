@@ -1,7 +1,7 @@
+# Overview
 Adapted from [this link](https://www.youtube.com/watch?v=Lq4cbp5AOZM&t=0s) and [its accompanying written install guide](https://wiki.learnlinux.tv/index.php/How_to_Install_Arch_Linux_on_Encrypted_LVM).
 
-# Overview
-In this video, the viewer is shown how to create a custom installation of Arch Linux with EFI, LVM, and Encryption.
+For a discussion and comparison of different ways of encrypting an Arch Linux install, see [Arch Wiki: Encrypting an Entire System](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system)
 
 # Installation steps
 
@@ -9,37 +9,38 @@ In this video, the viewer is shown how to create a custom installation of Arch L
 [https://www.archlinux.org/download/](https://www.archlinux.org/download/)
 
 ## Check if there is an Internet connection (if on wired)
-  ip addr show
+`ip addr show`
 
 ## For WiFi, you can use wifi-menu
-  wifi-menu
+`wifi-menu`
 
 ## If you do have a network connection but no IP address use:
-  dhcpcd
+`dhcpcd`
 
 ## Edit the mirrorlist (optional)
-  nano /etc/pacman.d/mirrorlist
+`nano /etc/pacman.d/mirrorlist`
 
 ## Update repository index
-  pacman -Syyy
+`pacman -Syyy`
 
 ## See partitions/drives on the system (find the name of your hard drive)
-  fdisk -l
+`fdisk -l`
 
 ## Start the partitioner (fdisk)
-  fdisk /dev/<DEVICE> (substitute <DEVICE> for your device name, example: /dev/sda or /dev/nvme0n1)
+`fdisk /dev/<DEVICE>`
+(substitute <DEVICE> for your device name, example: /dev/sda or /dev/nvme0n1)
 
 ## Show current partitions
-  p
+`pv
 
 ## Create EFI partition
-  g (to create an empty GPT partition table)
-  n
-  enter
-  enter
-  +500M
-  t
-  1 (For EFI)
+`g` (to create an empty GPT partition table)
+`n`
+`enter`
+`enter`
+`+512M`
+`t`
+`1 (For EFI)`
 
 ## Create boot partition
   n
