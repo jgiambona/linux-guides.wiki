@@ -21,11 +21,34 @@ It is highly recommended that you look up your specific hardware (ie manufacture
 ## If you do have a network connection but no IP address use:
 `dhcpcd`
 
-## Edit the mirrorlist (optional)
-`nano /etc/pacman.d/mirrorlist`
-
 ## Update repository index
+This will allow us to download and install software, like in the following step.
 `pacman -Syyy`
+
+## Select an appropriate mirror (optional)
+Courtesy of the [Arch Linux Install Guide at It's FOSS](https://itsfoss.com/install-arch-linux/).
+
+"This is a big problem with installing Arch Linux. If you just go on installing it, you might find that the downloads are way too slow. In some cases, it’s so slow that the download fails. 
+
+It's because the mirrorlist (located in /etc/pacman.d/mirrorlist) has a huge number of mirrors but not in a good order. The top mirror is chosen automatically and it may not always be a good choice...  
+
+Thankfully, there is a fix for that. First sync the pacman repository so that you can download and install software:  
+
+`pacman -Syy`  
+
+Now, install reflector too that you can use to list the fresh and fast mirrors located in your country:
+
+`pacman -S reflector`  
+
+Make a backup of mirror list (just in case):
+
+`cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak`  
+
+Now, get the good mirror list with reflector and save it to mirrorlist. You can change the country from US to your own country.
+
+`reflector -c "US" -f 12 -l 10 -n 12 --save /etc/pacman.d/mirrorlist`  
+
+All good to go now.
 
 ## See partitions/drives on the system (find the name of your hard drive)
 `fdisk -l`
@@ -125,6 +148,27 @@ Note that EFI partition is for UEFI systems only. You can verify that you have a
 ## Access the in-progress Arch installation
 `arch-chroot /mnt`
 
+## Set timezone
+`timedatectl list-timezones`  
+`timedatectl set-timezone Europe/Paris`
+
+## Set hostname
+Create a /etc/hostname file and add the hostname entry to this file. Hostname is basically the name of your computer on the network.
+
+In my case, I’ll set the hostname as myarch. You can choose whatever you want:
+
+`echo myarch > /etc/hostname`  
+
+The next part is to create the hosts file:
+
+`touch /etc/hosts`  
+
+And edit this /etc/hosts file with Vim or Nano editor to add the following lines to it (replace myarch with hostname you chose earlier):
+
+`127.0.0.1	localhost  
+::1		localhost  
+127.0.1.1	myarch`  
+
 ## Install a kernel and headers
 `pacman -S linux linux-headers`  
 
@@ -135,10 +179,12 @@ Or for LTS:
 Or both
 
 Recommended so you have another choice of kernel in the event that you can't boot at any point in the future.
+
 `pacman -S linux linux-lts linux-headers linux-lts-headers`  
 
 ## Install a text editor
-`pacman -S nano`
+Feel free to install either or both.
+`pacman -S nano vim`
 
 ## Install optional packages
 `pacman -S base-devel openssh`
@@ -174,7 +220,7 @@ It should look similar to the following (don't copy this line in case they chang
 `mkinitcpio -p linux-lts`
 
 ## Uncomment the line from the /etc/locale.gen file that corresponds to your locale
-`nano /etc/locale.gen (uncomment en_US.UTF-8)`
+`nano /etc/locale.gen` (uncomment en_US.UTF-8)  
 
 ## Generate the locale
 `locale-gen`
@@ -273,6 +319,21 @@ Note: Install nvidia-lts if you've installed the LTS kernel:
 ## Optional: Install Virtualbox guest packages
 If you're installing Arch inside a Virtualbox virtual machine, install these packages:
 `pacman -S virtualbox-guest-utils xf86-video-vmware`
+
+## Install a desktop environment (GNOME in this case)
+First step is to install X environment. Type the below command to install the Xorg as display server.
+
+`pacman -S xorg`  
+
+Now, you can install GNOME desktop environment on Arch Linux using:
+
+`pacman -S gnome`  
+
+The last step includes enabling the display manager GDM for Arch. I also suggest enabling Network Manager
+
+`systemctl start gdm.service  
+systemctl enable gdm.service  
+systemctl enable NetworkManager.service`  
 
 ## Moment of truth: Reboot your machine
 
