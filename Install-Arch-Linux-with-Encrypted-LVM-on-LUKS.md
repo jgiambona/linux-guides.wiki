@@ -27,26 +27,27 @@ For a discussion and comparison of different ways of encrypting an Arch Linux in
 `fdisk -l`
 
 ## Start the partitioner (fdisk)
-`fdisk /dev/<DEVICE>`
+`fdisk /dev/<DEVICE>`  
 (substitute <DEVICE> for your device name, example: /dev/sda or /dev/nvme0n1)
 
 ## Show current partitions
-`pv
+`p`
 
 ## Create EFI partition
-`g` (to create an empty GPT partition table)
-`n`
-`enter`
-`enter`
-`+512M`
-`t`
-`1 (For EFI)`
+Note that EFI partition is for UEFI systems only.
+`g` (to create an empty GPT partition table)  
+`n`  
+`enter`  
+`enter`  
+`+512M`  
+`t`  
+`1` (For EFI)  
 
 ## Create boot partition
-  n
-  enter
-  enter
-  +500M
+`n`  
+`enter`  
+`enter`  
+`+512M`  
   
 ====== Create LVM partition ======
   n
